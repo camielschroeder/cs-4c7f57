@@ -6,6 +6,13 @@
 <title>Camiel Schroeder</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Camiel Schroeder — computer science, economics research, effective altruism.">
+<link rel="canonical" href="https://camielschroeder.github.io/cs-4c7f57/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Camiel Schroeder">
+<meta property="og:title" content="Camiel Schroeder">
+<meta property="og:description" content="Economics research, code, and a long-running attempt to work out where a career does the most good.">
+<meta property="og:url" content="https://camielschroeder.github.io/cs-4c7f57/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -96,6 +103,20 @@
   .themebtn { border: 0; padding: 0 2px; font-size: 16px; line-height: 1; }
   .copybtn { padding: 3px 9px; margin-left: 14px; vertical-align: middle; text-transform: uppercase; }
   .themebtn:hover, .copybtn:hover { color: var(--hot); border-color: var(--hot); }
+  /* link cards (always visible, LinkedIn-style) */
+  a.lc, a.lc:hover { background: none; color: inherit; }
+  .lc { display: flex; gap: 14px; align-items: center; margin-top: 12px; max-width: 34em; padding: 8px; border: 1px solid var(--rule); border-radius: 4px; transition: border-color .2s, transform .2s; }
+  .lc:hover { border-color: var(--hot); transform: translateY(-1px); }
+  .lc-img { position: relative; flex: none; width: 112px; height: 74px; border-radius: 3px; overflow: hidden; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; font: 400 1.7rem/1 var(--serif); letter-spacing: -.02em; }
+  .lc.alt .lc-img { background: var(--hot); }
+  .lc.logo .lc-img { background: #003c71; }
+  .lc.logo .lc-img img { object-fit: contain; padding: 16px; }
+  .lc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lc-t { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lc-h { display: block; margin-top: 3px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+  .lc:hover .lc-h { color: var(--hot); }
+  @media (max-width: 640px) { .lc { max-width: none; } .lc-img { width: 88px; height: 62px; } }
+  @media print { .lc-img { display: none; } }
   .pv { position: fixed; z-index: 70; width: 236px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--hot); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .15s, transform .15s, visibility .15s; }
   .pv.show { opacity: 1; visibility: visible; transform: none; }
   .pv-tile { height: 96px; display: flex; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font: 400 3.2rem/1 var(--serif); letter-spacing: -.02em; }
@@ -213,6 +234,8 @@
           <h3><a class="ext" href="https://www.middlebury.edu/events/event/i-die">Before I Die wall</a></h3>
           <div class="org">Co-organizer · Mahaney Arts Center, Middlebury</div>
           <p>A chalk wall in the arts center lobby where visitors finished the line "Before I die, I want to ___", built with a fellow student and on view from September to December 2025. Its prompt became the theme of <a class="ext" href="https://www.middleburycampus.com/article/2025/10/a-metamorphosis-storytelling-event-sees-speakers-emerge-from-their-cocoon">Cocoon</a>, the campus storytelling night.</p>
+          <a class="lc logo" href="https://www.middlebury.edu/events/event/i-die"><span class="lc-img">M<img src="https://www.middlebury.edu/events/themes/custom/middlebury_theme/images/middlebury-logo-white.svg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><span class="lc-t">Before I Die | Events</span><span class="lc-h">middlebury.edu &#8599;</span></span></a>
+          <a class="lc" href="https://www.middleburycampus.com/article/2025/10/a-metamorphosis-storytelling-event-sees-speakers-emerge-from-their-cocoon"><span class="lc-img">C<img src="https://snworksceo.imgix.net/mbc/c2fa9f77-66c1-4988-81f7-2076751310cc.sized-1000x1000.jpg?w=400&amp;ar=3%3A2&amp;fit=crop&amp;crop=faces" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><span class="lc-t">A metamorphosis: Storytelling event sees speakers emerge from their “Cocoon”</span><span class="lc-h">middleburycampus.com &#8599;</span></span></a>
         </div>
       </div>
       <div class="row">
@@ -221,7 +244,7 @@
           <h3><a class="ext" href="https://howtowantbetterthings.org/">How To Want Better Things</a></h3>
           <div class="org">Podcast and book · Creator</div>
           <p>A podcast on cause areas, epistemics and forecasting, plus a book on impact-oriented careers as an alternative to prestige-driven ones. Essays published in campus papers.</p>
-          <p><a class="ext" href="https://open.spotify.com/show/0i1Z5RwPdAEgjAhKV4cOAK">Listen on Spotify</a></p>
+          <a class="lc alt" href="https://open.spotify.com/show/0i1Z5RwPdAEgjAhKV4cOAK"><span class="lc-img">HW<img src="https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f7f6efd3aee5fbd57e2109cc5" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><span class="lc-t">How To Want Better Things | Listen to the Podcast on Spotify</span><span class="lc-h">open.spotify.com &#8599;</span></span></a>
         </div>
       </div>
       <div class="row">
@@ -238,6 +261,7 @@
           <h3><a class="ext" href="https://www.givingwhatwecan.org">Giving What We Can</a></h3>
           <div class="org">Pledge advocate</div>
           <p>Tabled regularly at Middlebury, at several EA conferences, and now at Oxford, talking with people one-to-one about giving 1% or 10% of their income. 120+ have signed a pledge. Middlebury's drive gathered about 300 one percent trial pledges in a single semester, written up on the <a class="ext" href="https://forum.effectivealtruism.org/posts/LC8MGkdicHgChAGFJ/300-pledges-pitching-effective-giving-at-middlebury-college">EA Forum</a>. The Middlebury group is also listed on the <a class="ext" href="https://www.givingwhatwecan.org/all-student-groups-leaderboard">student groups leaderboard</a>.</p>
+          <a class="lc" href="https://forum.effectivealtruism.org/posts/LC8MGkdicHgChAGFJ/300-pledges-pitching-effective-giving-at-middlebury-college"><span class="lc-img">EA<img src="https://forum.effectivealtruism.org/og-image-1200x630.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><span class="lc-t">300 Pledges: Pitching Effective Giving at Middlebury College</span><span class="lc-h">forum.effectivealtruism.org &#8599;</span></span></a>
         </div>
       </div>
       <div class="row">
@@ -354,7 +378,7 @@
     function hide() { clearTimeout(timer); card.classList.remove('show'); if (cur) { cur.removeAttribute('aria-describedby'); cur = null; } }
     var canHover = matchMedia('(hover: hover)').matches;
     document.querySelectorAll('a[href^="http"]').forEach(function (a) {
-      if (a.hostname === location.hostname) return;
+      if (a.hostname === location.hostname || a.classList.contains('lc')) return;
       if (canHover) { a.addEventListener('mouseenter', function (e) { py = e.clientY; show(a); }); a.addEventListener('mouseleave', hide); }
       a.addEventListener('focus', function () { py = 0; show(a); }); a.addEventListener('blur', hide);
     });
