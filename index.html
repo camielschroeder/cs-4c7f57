@@ -87,6 +87,29 @@
     .row .when { padding-top: 0; }
   }
   @media print { .bar nav, .reveal { opacity: 1; transform: none; } }
+  /* --- interactions --- */
+  html[data-theme=light] { --paper: #f3f0e8; --ink: #16150f; --mute: #7a766a; --rule: #d9d4c5; --hot: #e2461c; }
+  html[data-theme=dark] { --paper: #11100c; --ink: #efebe0; --mute: #8f8a7b; --rule: #2b2922; --hot: #ff6a3d; }
+  #prog { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: var(--hot); transform: scaleX(0); transform-origin: 0 50%; z-index: 60; pointer-events: none; }
+  .bar nav a.on { color: var(--hot); background-size: 100% 1px; }
+  .themebtn, .copybtn { font: inherit; background: none; border: 1px solid var(--mute); color: var(--mute); cursor: pointer; border-radius: 2px; transition: color .2s, border-color .2s; }
+  .themebtn { border: 0; padding: 0 2px; font-size: 16px; line-height: 1; }
+  .copybtn { padding: 3px 9px; margin-left: 14px; vertical-align: middle; text-transform: uppercase; }
+  .themebtn:hover, .copybtn:hover { color: var(--hot); border-color: var(--hot); }
+  .pv { position: fixed; z-index: 70; width: 236px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--hot); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .15s, transform .15s, visibility .15s; }
+  .pv.show { opacity: 1; visibility: visible; transform: none; }
+  .pv-tile { height: 96px; display: flex; align-items: center; justify-content: center; background: var(--ink); color: var(--paper); font: 400 3.2rem/1 var(--serif); letter-spacing: -.02em; }
+  .pv.alt .pv-tile { background: var(--hot); }
+  .pv-body { padding: 12px 14px 14px; display: grid; gap: 4px; }
+  .pv-name { font: 400 1.3rem/1.15 var(--serif); }
+  .pv-host { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+  .pv-desc { font-size: 14px; line-height: 1.4; margin: 4px 0 0; }
+  .pv-go { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--hot); margin-top: 6px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 10px); background: var(--ink); color: var(--paper); padding: 8px 14px; opacity: 0; transition: opacity .2s, transform .2s; z-index: 80; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .pv, .toast, #prog { transition: none; } }
+  @media (max-width: 760px) { .bar { flex-wrap: wrap; row-gap: 14px; padding: 22px 0 8px; } .bar > span { flex: 0 0 100%; } .bar nav { gap: 14px; margin-left: auto; } }
+  @media print { .pv, .toast, #prog, .themebtn, .copybtn { display: none !important; } }
 </style>
 </head>
 <body>
@@ -288,6 +311,94 @@
   document.getElementById('y').textContent = new Date().getFullYear();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  /* link preview cards, scroll progress, nav highlight, copy email, theme toggle */
+  (function () {
+    var P = {
+      'https://www.analysisgroup.com/': ['Analysis Group', 'Economic consulting firm. I join full-time in spring 2027.', 'AG'],
+      'https://www.brown.edu/': ['Brown University', 'Where I taught a summer STEM course in 2025.', 'Br'],
+      'https://www.effectivealtruism.org/': ['Effective Altruism', 'Using evidence and reason to work out how to do the most good.', 'EA'],
+      'https://www.againstmalaria.com/': ['Against Malaria Foundation', 'Charity that funds insecticide-treated nets to prevent malaria.', 'AM'],
+      'https://www.researchimpactoxford.com/': ['Research Impact Oxford', 'Eight-week programme where Oxford students research high-impact questions with mentors.', 'RI'],
+      'https://www.middlebury.edu/': ['Middlebury College', 'Liberal arts college in Vermont, where I study computer science.', 'M'],
+      'https://www.waterfront.co.za/': ['V&A Waterfront', 'Cape Town harbour district, where I was Project Lead in 2023\u201324.', 'V&A'],
+      'https://taimaka.org/': ['Taimaka', 'Treats child malnutrition in Gombe State, Nigeria. I volunteer as an analyst.', 'T'],
+      'https://www.middlebury.edu/events/event/i-die': ['Before I Die wall', 'Middlebury events page for the chalk wall I co-organized.', 'BI'],
+      'https://www.middleburycampus.com/article/2025/10/a-metamorphosis-storytelling-event-sees-speakers-emerge-from-their-cocoon': ['Cocoon', 'Middlebury Campus write-up of the campus storytelling night.', 'C'],
+      'https://howtowantbetterthings.org/': ['How To Want Better Things', 'The podcast and book I am making with friends.', 'HW'],
+      'https://www.addisonindependent.com/': ['Addison Independent', 'Local newspaper for Addison County, Vermont.', 'AI'],
+      'https://open.spotify.com/show/0i1Z5RwPdAEgjAhKV4cOAK': ['How To Want Better Things', 'The podcast, on Spotify.', '\u266A'],
+      'https://www.givingwhatwecan.org/': ['Giving What We Can', 'Community of people pledging to give to effective charities.', 'GW'],
+      'https://forum.effectivealtruism.org/posts/LC8MGkdicHgChAGFJ/300-pledges-pitching-effective-giving-at-middlebury-college': ['EA Forum post', '300 pledges: pitching effective giving at Middlebury College.', 'EA'],
+      'https://www.givingwhatwecan.org/all-student-groups-leaderboard': ['Student groups leaderboard', 'Giving What We Can ranking of student groups.', '#'],
+      'https://www.ox.ac.uk/': ['University of Oxford', 'Where I am studying this autumn, at Keble College.', 'Ox'],
+      'https://www.middlebury.edu/language-schools/french': ['School of French', 'Middlebury summer language immersion school.', 'Fr'],
+      'https://www.semesteratsea.org/': ['Semester at Sea', 'Floating study-abroad programme I did in spring 2024.', 'SS'],
+      'https://www.uwccr.org/': ['UWC Costa Rica', 'International school where I did the IB, 2019\u20132021.', 'UW'],
+      'https://linkedin.com/in/camiel-schroeder/': ['LinkedIn', 'My professional profile.', 'in'],
+      'https://github.com/camielschroeder': ['GitHub', 'My GitHub profile.', 'Gh']
+    };
+    var card = document.createElement('div'); card.className = 'pv'; card.id = 'pv'; card.setAttribute('role', 'tooltip');
+    card.innerHTML = '<div class="pv-tile"></div><div class="pv-body"><div class="pv-name"></div><div class="pv-host"></div><p class="pv-desc"></p><div class="pv-go">Click to open \u2197</div></div>';
+    document.body.appendChild(card);
+    var q = function (s) { return card.querySelector(s); }, timer = null, cur = null, py = 0;
+    function info(a) {
+      var h = a.href, d = P[h], host = new URL(h).hostname.replace(/^www\./, '');
+      if (!d) { var n = host.split('.')[0]; d = [n.charAt(0).toUpperCase() + n.slice(1), '', n.slice(0, 2)]; }
+      return { name: d[0], desc: d[1], mono: d[2], host: host };
+    }
+    function place(a) {
+      var rs = Array.prototype.slice.call(a.getClientRects()), r = rs.filter(function (x) { return py >= x.top - 2 && py <= x.bottom + 2; })[0] || rs[0];
+      var w = card.offsetWidth, h = card.offsetHeight, x = Math.min(Math.max(8, r.left), innerWidth - w - 14), y = r.bottom + 12;
+      if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 12);
+      card.style.left = x + 'px'; card.style.top = y + 'px';
+    }
+    function show(a) {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var i = info(a); q('.pv-tile').textContent = i.mono; q('.pv-name').textContent = i.name; q('.pv-host').textContent = i.host;
+        var d = q('.pv-desc'); d.textContent = i.desc; d.style.display = i.desc ? '' : 'none';
+        card.classList.toggle('alt', i.name.length % 2 === 1); place(a); card.classList.add('show');
+        if (cur) cur.removeAttribute('aria-describedby'); a.setAttribute('aria-describedby', 'pv'); cur = a;
+      }, 110);
+    }
+    function hide() { clearTimeout(timer); card.classList.remove('show'); if (cur) { cur.removeAttribute('aria-describedby'); cur = null; } }
+    var canHover = matchMedia('(hover: hover)').matches;
+    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+      if (a.hostname === location.hostname) return;
+      if (canHover) { a.addEventListener('mouseenter', function (e) { py = e.clientY; show(a); }); a.addEventListener('mouseleave', hide); }
+      a.addEventListener('focus', function () { py = 0; show(a); }); a.addEventListener('blur', hide);
+    });
+    addEventListener('scroll', hide, { passive: true });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+
+    var prog = document.createElement('div'); prog.id = 'prog'; document.body.appendChild(prog);
+    var secs = ['work', 'projects', 'study', 'contact'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.bar nav a[href^="#"]')), tick = false;
+    function upd() {
+      tick = false; var max = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+      var c = null; secs.forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * .4) c = s.id; });
+      navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + c); });
+    }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+
+    var toastEl = document.createElement('div'); toastEl.className = 'toast mono'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); var tt = null;
+    function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('show'); }, 1800); }
+    var bm = document.querySelector('.big-mail');
+    if (bm) {
+      var ml = bm.matches('a') ? bm : bm.querySelector('a'), addr = ml ? (ml.getAttribute('href') || '').replace(/^mailto:/, '') : bm.textContent.trim();
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'copybtn mono'; b.textContent = 'Copy'; bm.insertAdjacentElement('afterend', b);
+      b.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(addr) : Promise.reject()).then(function () { toast('Email copied'); }, function () { toast(addr); }); });
+    }
+
+    var root = document.documentElement; try { var sv = localStorage.getItem('theme'); if (sv) root.setAttribute('data-theme', sv); } catch (e) {}
+    var nav = document.querySelector('.bar nav'), tb = document.createElement('button'); tb.type = 'button'; tb.className = 'themebtn'; tb.setAttribute('aria-label', 'Switch between light and dark theme'); tb.textContent = '\u25D0';
+    nav.insertBefore(tb, nav.querySelector('.avatar'));
+    tb.addEventListener('click', function () {
+      var c = root.getAttribute('data-theme'), dark = c ? c === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, nx = dark ? 'light' : 'dark';
+      root.setAttribute('data-theme', nx); try { localStorage.setItem('theme', nx); } catch (e) {}
+    });
+  })();
 </script>
 </body>
 </html>
